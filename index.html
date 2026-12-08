@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131018">
+  <meta name="description" content="Conheça a vila do BlowjobSMP, um servidor Minecraft Survival para Java e Bedrock.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317131d'/%3E%3Cpath fill='%23f5bc53' d='M5 9h4v4h5V7h4v6h5V9h4l-2 14H7z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+  <title>BlowjobSMP | Portal da Vila</title>
+</head>
+<body>
+  <header class="header">
+    <div class="nav shell">
+      <a href="#inicio" class="brand" aria-label="BSMP, início"></a>
+      <nav aria-label="Menu principal">
+        <a class="current" href="#inicio"><span aria-hidden="true">⌂</span> Início</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#feira">Feira</a>
+        <a href="#regras">Regras</a>
+      </nav>
+      <button class="button button-small" type="button" data-play>Como jogar</button>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero" aria-labelledby="title">
+      <div class="backdrop" aria-hidden="true">
+        <div class="scene"></div>
+        <div class="portal-light"></div>
+        <div class="window-light window-west"></div>
+        <div class="window-light window-east"></div>
+        <div class="mist"></div>
+        <div class="particles"></div>
+      </div>
+      <div class="intro">
+        <h1 id="title"><span class="sr-only">BlowjobSMP</span><span class="wordmark" aria-hidden="true"></span></h1>
+        <p>Survival Multiplayer <span>·</span> Economia <span>·</span> PvP <span>·</span> Comunidade</p>
+        <button class="button button-primary" type="button" data-play><span class="sprite grass" aria-hidden="true"></span> Jogar agora</button>
+        <div class="editions" aria-label="Edições compatíveis">
+          <button type="button" data-play="java"><span aria-hidden="true">☕</span> Java Edition</button>
+          <button type="button" data-play="bedrock"><span aria-hidden="true">◈</span> Bedrock Edition</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="shell content">
+      <section class="features" aria-label="O que tem no servidor">
+        <article class="frame tile"><span class="sprite grass" aria-hidden="true"></span><h2>Survival</h2><p>Explore o mundo, reúna recursos e construa sua base.</p></article>
+        <article class="frame tile" id="feira"><span class="sprite emerald" aria-hidden="true"></span><h2>Feira da Vila</h2><p>Use <code>/sellgui</code> para vender os itens aceitos na feira.</p></article>
+        <article class="frame tile"><span class="sprite chest" aria-hidden="true"></span><h2>Kits</h2><p>Confira os kits na bússola da vila para começar sua jornada.</p></article>
+        <article class="frame tile"><span class="sprite swords" aria-hidden="true"></span><h2>PvP</h2><p>Prepare seus equipamentos para enfrentar outros jogadores.</p></article>
+        <article class="frame tile"><span class="sprite people" aria-hidden="true"></span><h2>Comunidade</h2><p>Divida construções e aventuras com quem joga no Java ou no Bedrock.</p></article>
+      </section>
+
+      <section class="frame about" id="sobre" aria-labelledby="about-title">
+        <div class="village" aria-hidden="true"></div>
+        <div class="sunset" aria-hidden="true"></div>
+        <div class="about-copy">
+          <h2 id="about-title">Sobre o servidor</h2>
+          <p>O <strong>BlowjobSMP</strong> é um servidor Survival com economia e progressão. Explore a vila, use a bússola para encontrar os kits e leve seus itens para vender na feira. Java e Bedrock jogam no mesmo mundo.</p>
+          <button class="button button-small" type="button" data-play>Entre na vila</button>
+        </div>
+      </section>
+
+      <section class="frame rules" id="regras" aria-labelledby="rules-title">
+        <h2 id="rules-title">Convivência na vila</h2>
+        <ul>
+          <li>Respeite os outros jogadores no chat e no jogo.</li>
+          <li>Proteja as construções e os itens dos outros jogadores.</li>
+          <li>Jogue limpo, sem trapaças ou abuso de bugs.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="shell footer">
+    <span>© BlowjobSMP</span>
+    <button type="button" data-play>Endereços do servidor</button>
+  </footer>
+
+  <dialog id="connect" aria-labelledby="connect-title" class="frame">
+    <button type="button" class="close" aria-label="Fechar" data-close autofocus>×</button>
+    <h2 id="connect-title">Entre na vila</h2>
+    <p>Escolha sua edição do Minecraft.</p>
+    <div class="tabs" role="tablist" aria-label="Edição do Minecraft">
+      <button id="tab-java" type="button" role="tab" aria-controls="java" aria-selected="true">Java</button>
+      <button id="tab-bedrock" type="button" role="tab" aria-controls="bedrock" aria-selected="false" tabindex="-1">Bedrock</button>
+    </div>
+    <div id="java" role="tabpanel" aria-labelledby="tab-java">
+      <p>No Minecraft, abra <strong>Multijogador → Adicionar servidor</strong> e cole o endereço.</p>
+      <div class="copy-field"><span>Endereço Java</span><div><code id="java-host">smpblowjob.play.jumphosting.cloud</code><button type="button" data-copy="java-host" aria-label="Copiar endereço Java">Copiar IP</button></div></div>
+    </div>
+    <div id="bedrock" role="tabpanel" aria-labelledby="tab-bedrock" hidden>
+      <p>No Minecraft, abra <strong>Jogar → Servidores → Adicionar servidor</strong> e preencha os dois campos.</p>
+      <div class="copy-field"><span>Endereço Bedrock</span><div><code id="bedrock-host">smpblowjob.play.jumphosting.cloud</code><button type="button" data-copy="bedrock-host" aria-label="Copiar endereço Bedrock">Copiar IP</button></div></div>
+      <div class="copy-field"><span>Porta Bedrock</span><div><code id="bedrock-port">27124</code><button type="button" data-copy="bedrock-port" aria-label="Copiar porta Bedrock">Copiar porta</button></div></div>
+    </div>
+    <p id="notice" class="notice" role="status"></p>
+  </dialog>
+</body>
+</html>
