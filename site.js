@@ -90,6 +90,7 @@ const editionStatus = {
 const statusLabels = {
   online: 'Online',
   offline: 'Offline',
+  sleeping: 'Em repouso',
   unavailable: 'Indisponível',
 };
 
@@ -100,8 +101,12 @@ async function updateServerStatus(edition, url) {
   try {
     const response = await fetch(url, { signal: AbortSignal.timeout(10000) });
     if (response.ok) {
-      const { online } = await response.json();
-      if (typeof online === 'boolean') state = online ? 'online' : 'offline';
+      const { online, motd } = await response.json();
+      const description = typeof motd?.clean === 'string' ? motd.clean : '';
+      const sleeping = /\b(?:in deep sleep|asleep)\b[\s\S]*?\bjoin to wake\b/i.test(description);
+
+      if (online === false) state = 'offline';
+      if (online === true) state = sleeping ? 'sleeping' : 'online';
     }
   } catch {
     // A falha da consulta não indica que o servidor está offline.

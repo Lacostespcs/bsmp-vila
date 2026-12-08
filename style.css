@@ -110,3 +110,5 @@ nav a.current::after{position:absolute;content:"";left:0;right:0;bottom:0;height
 .server-status-edition[data-state="online"]{color:var(--green)}
 .server-status-edition[data-state="offline"]{color:#ffaaa9}
 .server-status-edition[data-state="online"] .server-status-dot{box-shadow:0 0 9px #ace9978c}
+
+.server-status-edition[data-state="sleeping"]{color:var(--gold)}
