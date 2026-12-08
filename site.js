@@ -114,7 +114,6 @@ async function updateServerStatus(edition, url) {
 }
 
 function refreshServerStatus() {
-  if (document.hidden) return;
   for (const [edition, url] of Object.entries(editionStatus)) {
     void updateServerStatus(edition, url);
   }
