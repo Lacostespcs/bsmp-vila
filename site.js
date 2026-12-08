@@ -76,3 +76,49 @@ function updateNavigation() {
 }
 window.addEventListener('hashchange', updateNavigation);
 updateNavigation();
+
+const address = document.querySelector('#java-host').textContent.trim();
+const bedrockAddress = document.querySelector('#bedrock-host').textContent.trim();
+const bedrockPort = document.querySelector('#bedrock-port').textContent.trim();
+const statusURL = 'https://api.mcstatus.io/v2/status';
+
+const editionStatus = {
+  java: `${statusURL}/java/${address}?query=false`,
+  bedrock: `${statusURL}/bedrock/${bedrockAddress}:${bedrockPort}`,
+};
+
+const statusLabels = {
+  online: 'Online',
+  offline: 'Offline',
+  unavailable: 'Indisponível',
+};
+
+async function updateServerStatus(edition, url) {
+  const element = document.querySelector(`[data-server-status="${edition}"]`);
+  let state = 'unavailable';
+
+  try {
+    const response = await fetch(url, { signal: AbortSignal.timeout(10000) });
+    if (response.ok) {
+      const { online } = await response.json();
+      if (typeof online === 'boolean') state = online ? 'online' : 'offline';
+    }
+  } catch {
+    // A falha da consulta não indica que o servidor está offline.
+  }
+
+  if (element.dataset.state !== state) {
+    element.dataset.state = state;
+    element.querySelector('[data-status-label]').textContent = statusLabels[state];
+  }
+}
+
+function refreshServerStatus() {
+  if (document.hidden) return;
+  for (const [edition, url] of Object.entries(editionStatus)) {
+    void updateServerStatus(edition, url);
+  }
+}
+
+refreshServerStatus();
+window.setInterval(refreshServerStatus, 60000);

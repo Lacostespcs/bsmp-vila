@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#131018">
-  <meta name="description" content="Conheça a vila do BlowjobSMP, um servidor Minecraft Survival para Java e Bedrock.">
+  <meta name="description" content="Conheça o BSMP, um servidor semi-anárquico de Minecraft Survival para Java e Bedrock.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317131d'/%3E%3Cpath fill='%23f5bc53' d='M5 9h4v4h5V7h4v6h5V9h4l-2 14H7z'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
   <script src="site.js" defer></script>
-  <title>BlowjobSMP | Portal da Vila</title>
+  <title>BSMP | Servidor semi-anárquico de Minecraft</title>
 </head>
 <body>
   <header class="header">
@@ -35,7 +35,8 @@
         <div class="particles"></div>
       </div>
       <div class="intro">
-        <h1 id="title"><span class="sr-only">BlowjobSMP</span><span class="wordmark" aria-hidden="true"></span></h1>
+        <h1 id="title"><span class="wordmark">BSMP</span></h1>
+        <p class="server-tagline">Servidor semi-anárquico</p>
         <p>Survival Multiplayer <span>·</span> Economia <span>·</span> PvP <span>·</span> Comunidade</p>
         <button class="button button-primary" type="button" data-play><span class="sprite grass" aria-hidden="true"></span> Jogar agora</button>
         <div class="editions" aria-label="Edições compatíveis">
@@ -46,6 +47,23 @@
     </section>
 
     <div class="shell content">
+      <section class="frame server-status" aria-labelledby="server-status-title">
+        <h2 id="server-status-title">Status do servidor</h2>
+        <div class="server-status-editions" role="status">
+          <p class="server-status-edition" data-server-status="java" data-state="checking">
+            <span class="server-status-dot" aria-hidden="true"></span>
+            <strong>Java</strong>
+            <span data-status-label>Verificando…</span>
+          </p>
+          <p class="server-status-edition" data-server-status="bedrock" data-state="checking">
+            <span class="server-status-dot" aria-hidden="true"></span>
+            <strong>Bedrock</strong>
+            <span data-status-label>Verificando…</span>
+          </p>
+        </div>
+        <noscript>Ative o JavaScript para consultar o status.</noscript>
+      </section>
+
       <section class="features" aria-label="O que tem no servidor">
         <article class="frame tile"><span class="sprite grass" aria-hidden="true"></span><h2>Survival</h2><p>Explore o mundo, reúna recursos e construa sua base.</p></article>
         <article class="frame tile" id="feira"><span class="sprite emerald" aria-hidden="true"></span><h2>Feira da Vila</h2><p>Use <code>/sellgui</code> para vender os itens aceitos na feira.</p></article>
@@ -59,7 +77,7 @@
         <div class="sunset" aria-hidden="true"></div>
         <div class="about-copy">
           <h2 id="about-title">Sobre o servidor</h2>
-          <p>O <strong>BlowjobSMP</strong> é um servidor Survival com economia e progressão. Explore a vila, use a bússola para encontrar os kits e leve seus itens para vender na feira. Java e Bedrock jogam no mesmo mundo.</p>
+          <p>O <strong>BSMP</strong> é um servidor semi-anárquico de Survival com economia e progressão. Explore a vila, use a bússola para encontrar os kits e leve seus itens para vender na feira. Java e Bedrock jogam no mesmo mundo.</p>
           <button class="button button-small" type="button" data-play>Entre na vila</button>
         </div>
       </section>
@@ -76,7 +94,7 @@
   </main>
 
   <footer class="shell footer">
-    <span>© BlowjobSMP</span>
+    <span>© BSMP</span>
     <button type="button" data-play>Endereços do servidor</button>
   </footer>
 

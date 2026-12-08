@@ -42,7 +42,10 @@ nav a.current::after{position:absolute;content:"";left:0;right:0;bottom:0;height
 .intro{width:min(740px,100%);padding:19px 16px 42px}
 .intro h1{position:relative;width:min(560px,100%);margin:0 auto;filter:drop-shadow(0 10px 14px #090610b0);animation:crest 7s ease-in-out infinite alternate}
 @keyframes crest{to{transform:translateY(-7px)}}
-.wordmark{display:block;aspect-ratio:560/256;background:var(--concept) 50.1% 8.17% / 214.1% auto no-repeat;clip-path:polygon(28% 31%,23% 29%,24% 23%,29% 26%,30% 19%,34% 18%,35% 24%,38% 28%,40% 25%,40% 8%,44% 8%,46% 15%,49% 15%,51% 3%,55% 3%,56% 11%,59% 12%,59% 20%,62% 18%,63% 9%,66% 8%,66% 12%,68% 11%,69% 25%,73% 25%,73% 18%,76% 18%,77% 24%,81% 22%,83% 25%,83% 29%,92% 33%,97% 47%,99% 55%,95% 66%,93% 75%,88% 77%,88% 93%,84% 98%,80% 96%,80% 86%,74% 85%,74% 93%,67% 96%,62% 94%,57% 99%,49% 95%,44% 98%,37% 94%,31% 89%,27% 87%,24% 98%,17% 98%,15% 93%,15% 83%,13% 78%,6% 81%,1% 74%,3% 63%,6% 53%,6% 40%,12% 34%,18% 34%,21% 30%)}
+.wordmark{display:block;position:relative;width:max-content;max-width:100%;margin:58px auto 0;color:#f2d7b1;font-size:clamp(3.5rem,13vw,8.5rem);line-height:.98;font-family:Impact,"Arial Black",system-ui,sans-serif;font-weight:950;letter-spacing:.045em;text-shadow:0 3px #ae805f,0 6px #744732,0 9px #533324,0 12px #291b19,0 16px 25px #040309;-webkit-text-stroke:2px #432c27}
+.wordmark::before{position:absolute;content:"";width:134px;height:83px;left:50%;bottom:100%;transform:translate(-50%,16%);background:var(--concept) 49.95% 7.56% / 894.8% auto no-repeat;clip-path:polygon(1% 72%,0 27%,13% 23%,20% 39%,37% 36%,44% 3%,59% 2%,62% 27%,72% 37%,84% 38%,87% 23%,100% 30%,93% 69%,91% 86%,80% 94%,58% 100%,32% 95%,15% 89%);z-index:-1}
+.intro .server-tagline{margin:18px 0 0;color:var(--gold);font-weight:800;letter-spacing:.075em}
+@media(max-width:550px){.wordmark::before{transform:translate(-50%,25%) scale(.76);transform-origin:bottom center}}
 .intro p{font-size:clamp(.9rem,2.6vw,1.17rem);text-shadow:0 2px 8px #080609,0 1px 2px #080609;margin:10px auto 22px;letter-spacing:.02em}
 .intro p span{color:#e2b574;margin-inline:2px}
 .button-primary{min-height:66px;padding:5px 29px;font-size:clamp(1.1rem,3.7vw,1.5rem);text-transform:uppercase;letter-spacing:.025em;border-color:#9ee886;border-width:3px;box-shadow:inset 0 0 14px #70cb4d,0 0 19px #72e94567,0 5px 12px #060b06}
@@ -97,3 +100,13 @@ nav a.current::after{position:absolute;content:"";left:0;right:0;bottom:0;height
 @media(max-width:800px){.shell{width:calc(100% - 30px)}.features{grid-template-columns:repeat(3,minmax(0,1fr))}.nav{gap:10px}.hero{min-height:450px}.scene{background-position:center 49%}.village{background-size:auto 390%;background-position:99% 82%}}
 @media(max-width:550px){html{scroll-padding-top:104px}.header .nav{min-height:92px;flex-wrap:wrap;gap:0}.brand{height:48px}.nav nav{order:3;width:100%;height:41px;justify-content:space-between;gap:0}.nav a{padding-inline:5px;font-size:.875rem}.nav .button{margin-left:auto}.intro{padding-top:32px;padding-bottom:32px}.hero{min-height:405px}.features{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{padding:12px}.tile:last-child{grid-column:1/-1}.tile p{text-align:center}.about{min-height:325px}.about::before{background:linear-gradient(90deg,#151015f7,#151015ac 100%)}.village{left:0;background-size:auto 385%;background-position:91% 81.5%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.server-status{display:flex;align-items:center;flex-wrap:wrap;gap:10px 24px;padding:12px 18px;margin-bottom:-12px;background:linear-gradient(110deg,#171219,#1b1420)}
+.server-status h2{font-size:1rem}
+.server-status-editions{display:flex;flex-wrap:wrap;gap:8px 22px}
+.server-status-edition{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:.875rem}
+.server-status-edition strong{color:var(--ink)}
+.server-status-dot{width:9px;height:9px;border-radius:50%;flex:none;background:currentColor}
+.server-status-edition[data-state="online"]{color:var(--green)}
+.server-status-edition[data-state="offline"]{color:#ffaaa9}
+.server-status-edition[data-state="online"] .server-status-dot{box-shadow:0 0 9px #ace9978c}
